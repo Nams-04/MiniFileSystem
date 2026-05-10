@@ -14,6 +14,8 @@ int main() {
 
     fs.cd("..");
 
+    fs.pwd();
+
     fs.ls();
 
     return 0;

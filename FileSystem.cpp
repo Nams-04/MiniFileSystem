@@ -61,3 +61,26 @@ void FileSystem::cd(string name) {
 
     cout << "Directory not found" << endl;
 }
+
+void FileSystem::pwd() {
+
+    vector<string> path;
+
+    Node* temp = current;
+
+    // Move upward to root
+    while (temp != nullptr) {
+
+        path.push_back(temp->name);
+
+        temp = temp->parent;
+    }
+
+    // Print reverse path
+    for (int i = path.size() - 1; i >= 0; i--) {
+
+        cout << "/" << path[i];
+    }
+
+    cout << endl;
+}

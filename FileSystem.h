@@ -22,6 +22,8 @@ public:
     void touch(string name);
 
     void cd(string name);
+
+    void pwd();
 };
 
 #endif
