@@ -1,22 +1,74 @@
 #include "FileSystem.h"
 
+#include <sstream>
+
 int main() {
 
     FileSystem fs;
 
-    fs.mkdir("docs");
+    string input;
 
-    fs.touch("notes.txt");
+    while (true) {
 
-    fs.ls();
+        cout << ">> ";
 
-    cout << endl;
+        getline(cin, input);
 
-    fs.rm("notes.txt");
+        stringstream ss(input);
 
-    cout << endl;
+        string command;
 
-    fs.ls();
+        string arg;
+
+        ss >> command >> arg;
+
+        // mkdir
+        if (command == "mkdir") {
+
+            fs.mkdir(arg);
+        }
+
+        // touch
+        else if (command == "touch") {
+
+            fs.touch(arg);
+        }
+
+        // ls
+        else if (command == "ls") {
+
+            fs.ls();
+        }
+
+        // cd
+        else if (command == "cd") {
+
+            fs.cd(arg);
+        }
+
+        // pwd
+        else if (command == "pwd") {
+
+            fs.pwd();
+        }
+
+        // rm
+        else if (command == "rm") {
+
+            fs.rm(arg);
+        }
+
+        // exit
+        else if (command == "exit") {
+
+            break;
+        }
+
+        else {
+
+            cout << "Invalid command" << endl;
+        }
+    }
 
     return 0;
 }
