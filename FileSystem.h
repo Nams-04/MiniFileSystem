@@ -14,6 +14,10 @@ private:
 public:
 
     FileSystem();
+    
+    void mkdir(string name);
+
+    void ls();
 };
 
 #endif
