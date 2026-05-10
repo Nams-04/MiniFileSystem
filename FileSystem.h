@@ -24,6 +24,8 @@ public:
     void cd(string name);
 
     void pwd();
+
+    void rm(string name);
 };
 
 #endif

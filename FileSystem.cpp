@@ -77,10 +77,31 @@ void FileSystem::pwd() {
     }
 
     // Print reverse path
-    for (int i = path.size() - 1; i >= 0; i--) {
+    for (int i = (int)path.size() - 1; i >= 0; i--) {
 
         cout << "/" << path[i];
     }
 
     cout << endl;
+}
+
+void FileSystem::rm(string name) {
+
+    for (auto it = current->children.begin();
+         it != current->children.end();
+         ++it) {
+
+        if ((*it)->name == name) {
+
+            delete *it;
+
+            current->children.erase(it);
+
+            cout << "Deleted successfully" << endl;
+
+            return;
+        }
+    }
+
+    cout << "File or directory not found" << endl;
 }

@@ -6,15 +6,15 @@ int main() {
 
     fs.mkdir("docs");
 
-    fs.mkdir("images");
-
     fs.touch("notes.txt");
 
-    fs.touch("inside.txt");
+    fs.ls();
 
-    fs.cd("..");
+    cout << endl;
 
-    fs.pwd();
+    fs.rm("notes.txt");
+
+    cout << endl;
 
     fs.ls();
 
