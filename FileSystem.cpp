@@ -19,6 +19,20 @@ void FileSystem::ls() {
 
     for (auto child : current->children) {
 
+        if (child->isFile)
+            cout << "[FILE] ";
+        else
+            cout << "[DIR] ";
+
         cout << child->name << endl;
     }
+}
+
+void FileSystem::touch(string name) {
+
+    Node* file = new Node(name, true);
+
+    file->parent = current;
+
+    current->children.push_back(file);
 }

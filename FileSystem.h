@@ -14,10 +14,12 @@ private:
 public:
 
     FileSystem();
-    
+
     void mkdir(string name);
 
     void ls();
+
+    void touch(string name);
 };
 
 #endif
