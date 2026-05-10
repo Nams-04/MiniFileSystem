@@ -1,10 +1,8 @@
-#include "Node.h"
+#include "FileSystem.h"
 
 int main() {
 
-    Node root("root", false);
-
-    cout << root.name;
+    FileSystem fs;
 
     return 0;
 }
