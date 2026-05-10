@@ -10,6 +10,10 @@ int main() {
 
     fs.touch("notes.txt");
 
+    fs.touch("inside.txt");
+
+    fs.cd("..");
+
     fs.ls();
 
     return 0;

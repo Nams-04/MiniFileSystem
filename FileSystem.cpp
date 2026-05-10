@@ -36,3 +36,28 @@ void FileSystem::touch(string name) {
 
     current->children.push_back(file);
 }
+
+void FileSystem::cd(string name) {
+
+    // Go back to parent directory
+    if (name == "..") {
+
+        if (current->parent != nullptr)
+            current = current->parent;
+
+        return;
+    }
+
+    // Search child folders
+    for (auto child : current->children) {
+
+        if (child->name == name && !child->isFile) {
+
+            current = child;
+
+            return;
+        }
+    }
+
+    cout << "Directory not found" << endl;
+}

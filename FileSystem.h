@@ -20,6 +20,8 @@ public:
     void ls();
 
     void touch(string name);
+
+    void cd(string name);
 };
 
 #endif
